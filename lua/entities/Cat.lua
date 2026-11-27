@@ -85,7 +85,7 @@ function ENT:MoveAlongPath( Path, flSpeed, _/*flHeight*/, tFilter )
 	local f = flSpeed * ACCELERATION_NORMAL
 	self.loco:SetAcceleration( f )
 	self.loco:SetDeceleration( f )
-	self:GroundMovement( Path, flSpeed, tFilter )
+	self:GroundMovement( Path, tFilter )
 	local f = GetVelocity( self ):Length()
 	if f <= 12 then self:PromoteSequence "idle"
 	elseif f > self.flJogSpeed * .9 then
